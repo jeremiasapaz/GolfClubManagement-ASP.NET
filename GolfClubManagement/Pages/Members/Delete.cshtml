@@ -1,0 +1,37 @@
+﻿@page "{id:int}"
+@model GolfClubManagement.Pages.Members.DeleteModel
+@{
+    ViewData["Title"] = "Delete Member";
+}
+
+<div class="d-flex align-items-center justify-content-between pb-2 mb-4 border-bottom border-success border-3">
+    <h1 class="text-success fw-bold mb-0">Delete Member</h1>
+    <a asp-page="Index" class="btn btn-outline-success">← Back to List</a>
+</div>
+
+<div class="alert alert-danger">
+    ⚠️ Are you sure you want to delete this member? This will also remove all their bookings.
+</div>
+
+<div class="card border-start border-success border-4 shadow-sm mb-4" style="max-width: 550px;">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-5 text-success fw-semibold">Membership #</dt>
+            <dd class="col-sm-7"><span class="badge bg-success">@Model.Member.MembershipNumber</span></dd>
+            <dt class="col-sm-5 text-success fw-semibold">Name</dt>
+            <dd class="col-sm-7">@Model.Member.Name</dd>
+            <dt class="col-sm-5 text-success fw-semibold">Email</dt>
+            <dd class="col-sm-7">@Model.Member.Email</dd>
+            <dt class="col-sm-5 text-success fw-semibold">Gender</dt>
+            <dd class="col-sm-7">@Model.Member.Gender</dd>
+            <dt class="col-sm-5 text-success fw-semibold">Handicap</dt>
+            <dd class="col-sm-7">@Model.Member.Handicap</dd>
+        </dl>
+    </div>
+</div>
+
+<form method="post">
+    <input type="hidden" asp-for="Member.Id" />
+    <button type="submit" class="btn btn-danger">Confirm Delete</button>
+    <a asp-page="Index" class="btn btn-outline-success">Cancel</a>
+</form>

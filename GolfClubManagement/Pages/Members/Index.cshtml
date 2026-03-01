@@ -1,0 +1,83 @@
+﻿@page
+@model GolfClubManagement.Pages.Members.IndexModel
+@{
+    ViewData["Title"] = "Members";
+}
+
+<div class="d-flex align-items-center justify-content-between pb-2 mb-4 border-bottom border-success border-3">
+    <h1 class="text-success fw-bold mb-0">👥 Members</h1>
+    <a asp-page="Create" class="btn btn-success">+ Add New Member</a>
+</div>
+
+<div class="card shadow-sm p-3 mb-3">
+    <form method="get" class="row g-3 align-items-end">
+        <div class="col-auto">
+            <label class="form-label fw-semibold text-success">Gender</label>
+            <select asp-for="GenderFilter" class="form-select">
+                <option value="">All</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+        <div class="col-auto">
+            <label class="form-label fw-semibold text-success">Handicap Range</label>
+            <select asp-for="HandicapRange" class="form-select">
+                <option value="">All</option>
+                <option value="below10">Below 10</option>
+                <option value="11to20">11 – 20</option>
+                <option value="above20">Above 20</option>
+            </select>
+        </div>
+        <div class="col-auto">
+            <label class="form-label fw-semibold text-success">Sort By</label>
+            <select asp-for="SortOrder" class="form-select">
+                <option value="name_asc">Name (A → Z)</option>
+                <option value="name_desc">Name (Z → A)</option>
+                <option value="handicap_asc">Handicap (Low → High)</option>
+                <option value="handicap_desc">Handicap (High → Low)</option>
+            </select>
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-success">Apply</button>
+            <a asp-page="Index" class="btn btn-outline-success">Reset</a>
+        </div>
+    </form>
+</div>
+
+<table class="table table-striped table-hover">
+    <thead class="table-success">
+        <tr>
+            <th>Membership #</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Gender</th>
+            <th>Handicap</th>
+            <th class="text-end">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var m in Model.Members)
+        {
+            <tr>
+                <td><span class="badge bg-success">@m.MembershipNumber</span></td>
+                <td>@m.Name</td>
+                <td>@m.Email</td>
+                <td>@m.Gender</td>
+                <td>@m.Handicap</td>
+                <td class="text-end">
+                    <a asp-page="Details" asp-route-id="@m.Id" class="btn btn-sm btn-outline-success">Details</a>
+                    <a asp-page="Edit" asp-route-id="@m.Id" class="btn btn-sm btn-warning">Edit</a>
+                    <a asp-page="Delete" asp-route-id="@m.Id" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (!Model.Members.Any())
+{
+    <div class="text-center text-muted py-4">
+        <p>No members found. <a asp-page="Create">Add the first member</a>.</p>
+    </div>
+}

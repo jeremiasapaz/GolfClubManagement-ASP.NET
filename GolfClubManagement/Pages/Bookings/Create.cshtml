@@ -1,0 +1,98 @@
+﻿@page
+@model GolfClubManagement.Pages.Bookings.CreateModel
+@{
+    ViewData["Title"] = "New Booking";
+}
+
+<div class="d-flex align-items-center justify-content-between pb-2 mb-4 border-bottom border-success border-3">
+    <h1 class="text-success fw-bold mb-0">New Tee Time Booking</h1>
+    <a asp-page="Index" class="btn btn-outline-success">← Back to Bookings</a>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card shadow-sm p-4">
+            <form method="post">
+                <div asp-validation-summary="All" class="text-danger"></div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label asp-for="Booking.MemberId" class="form-label fw-semibold text-success"></label>
+                        <select asp-for="Booking.MemberId" asp-items="Model.MemberList" class="form-select">
+                            <option value="">-- Select Member --</option>
+                        </select>
+                        <span asp-validation-for="Booking.MemberId" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-3">
+                        <label asp-for="Booking.BookingDate" class="form-label fw-semibold text-success"></label>
+                        <input asp-for="Booking.BookingDate" class="form-control" type="date" />
+                        <span asp-validation-for="Booking.BookingDate" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-3">
+                        <label asp-for="Booking.TeeTime" class="form-label fw-semibold text-success"></label>
+                        <select asp-for="Booking.TeeTime" asp-items="Model.TeeTimeSlots" class="form-select">
+                            <option value="">-- Select --</option>
+                        </select>
+                        <span asp-validation-for="Booking.TeeTime" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <hr />
+                <h5 class="text-success border-bottom pb-2">Players</h5>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label asp-for="Booking.Player1Name" class="form-label fw-semibold text-success"></label>
+                        <input asp-for="Booking.Player1Name" class="form-control" />
+                        <span asp-validation-for="Booking.Player1Name" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-3">
+                        <label asp-for="Booking.Player1Handicap" class="form-label fw-semibold text-success"></label>
+                        <input asp-for="Booking.Player1Handicap" class="form-control" type="number" min="0" max="54" />
+                        <span asp-validation-for="Booking.Player1Handicap" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label asp-for="Booking.Player2Name" class="form-label fw-semibold text-success"></label>
+                        <input asp-for="Booking.Player2Name" class="form-control" />
+                    </div>
+                    <div class="col-md-3">
+                        <label asp-for="Booking.Player2Handicap" class="form-label fw-semibold text-success"></label>
+                        <input asp-for="Booking.Player2Handicap" class="form-control" type="number" min="0" max="54" />
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label asp-for="Booking.Player3Name" class="form-label fw-semibold text-success"></label>
+                        <input asp-for="Booking.Player3Name" class="form-control" />
+                    </div>
+                    <div class="col-md-3">
+                        <label asp-for="Booking.Player3Handicap" class="form-label fw-semibold text-success"></label>
+                        <input asp-for="Booking.Player3Handicap" class="form-control" type="number" min="0" max="54" />
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label asp-for="Booking.Player4Name" class="form-label fw-semibold text-success"></label>
+                        <input asp-for="Booking.Player4Name" class="form-control" />
+                    </div>
+                    <div class="col-md-3">
+                        <label asp-for="Booking.Player4Handicap" class="form-label fw-semibold text-success"></label>
+                        <input asp-for="Booking.Player4Handicap" class="form-control" type="number" min="0" max="54" />
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-success">Book</button>
+                <a asp-page="Index" class="btn btn-outline-success">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

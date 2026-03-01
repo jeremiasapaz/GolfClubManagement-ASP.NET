@@ -1,0 +1,62 @@
+﻿@page
+@model GolfClubManagement.Pages.Members.CreateModel
+@{
+    ViewData["Title"] = "Add Member";
+}
+
+<div class="d-flex align-items-center justify-content-between pb-2 mb-4 border-bottom border-success border-3">
+    <h1 class="text-success fw-bold mb-0">Add Member</h1>
+    <a asp-page="Index" class="btn btn-outline-success">← Back to List</a>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card shadow-sm p-4">
+            <form method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Member.MembershipNumber" class="form-label fw-semibold text-success"></label>
+                    <input asp-for="Member.MembershipNumber" class="form-control" placeholder="e.g. 12345678" />
+                    <span asp-validation-for="Member.MembershipNumber" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Member.Name" class="form-label fw-semibold text-success"></label>
+                    <input asp-for="Member.Name" class="form-control" />
+                    <span asp-validation-for="Member.Name" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Member.Email" class="form-label fw-semibold text-success"></label>
+                    <input asp-for="Member.Email" class="form-control" type="email" />
+                    <span asp-validation-for="Member.Email" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Member.Gender" class="form-label fw-semibold text-success"></label>
+                    <select asp-for="Member.Gender" class="form-select">
+                        <option value="">-- Select --</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <span asp-validation-for="Member.Gender" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Member.Handicap" class="form-label fw-semibold text-success"></label>
+                    <input asp-for="Member.Handicap" class="form-control" type="number" min="0" max="54" />
+                    <span asp-validation-for="Member.Handicap" class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn btn-success">Create</button>
+                <a asp-page="Index" class="btn btn-outline-success">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
